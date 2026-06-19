@@ -60,9 +60,10 @@ vipForm.addEventListener('submit', (event) => {
   storedLeads.push(lead);
   localStorage.setItem('anniesVipLeads', JSON.stringify(storedLeads));
 
-  const message = `Hello Annie's Confections, I would like to join the VIP list.%0A%0AName: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}%0APhone: ${encodeURIComponent(phone || 'Not provided')}`;
-  formNote.textContent = 'Thank you. WhatsApp is opening now so your VIP request can be submitted.';
+  const rawMessage = `Hello Annie's Confections, I would like to join the VIP list.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}`;
+  const message = encodeURIComponent(rawMessage);
+  formNote.textContent = 'Thank you. WhatsApp is opening now so your VIP request can be submitted to 07031320909.';
   vipForm.reset();
 
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener');
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
 });
